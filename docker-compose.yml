@@ -1,0 +1,31 @@
+services:
+  kali-toolbox:
+    build:
+      context: ./docker
+    image: kali-toolbox:latest
+    container_name: kali-toolbox
+    tty: true
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      - ./data:/home/postmetalfun1992/data
+      - ./docker/database.yml:/home/postmetalfun1992/.msf4/database.yml
+      - sqlmap_history:/home/postmetalfun1992/.local/share/sqlmap
+  kali-postgres:
+    image: postgres:15-alpine
+    container_name: kali-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: msf
+      POSTGRES_USER: msf
+      POSTGRES_PASSWORD: msfpassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - msf_db_data:/var/lib/postgresql/data
+
+volumes:
+  sqlmap_history:
+  msf_db_data:

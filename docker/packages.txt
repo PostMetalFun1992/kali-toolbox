@@ -1,0 +1,25 @@
+# --- Base ---
+sudo
+curl
+wget
+iputils-ping
+bind9-dnsutils
+libcap2-bin
+wordlists
+
+# --- Network ---
+nmap
+netcat-traditional
+
+# --- Web Scanners ---
+sqlmap
+nikto
+metasploit-framework
+
+# --- Fuzzing & Bruteforce ---
+gobuster
+ffuf
+
+# --- Database ---
+default-mysql-client
+postgresql-client
